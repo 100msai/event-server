@@ -21,10 +21,10 @@ jobs:
           ref: ${{ github.head_ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v5.4.0
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
         with:
-          go-version-file: go.mod
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Run go mod tidy
         run: go mod tidy

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"

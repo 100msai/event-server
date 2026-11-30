@@ -1,0 +1,40 @@
+name: Setup Go with private module access
+description: >
+  Set up Go and configure git + GOPRIVATE so `go` can fetch private
+  github.com/100msai modules (e.g. event/v3) directly instead of via the
+  public proxy. Mirrors the proven pattern used by 100mslive/compass.
+
+inputs:
+  token:
+    description: Token with read access to the private 100msai repositories.
+    required: true
+  username:
+    description: Git username paired with the token for HTTPS basic auth.
+    required: false
+    default: himanshu-100ms
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Go
+      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      with:
+        go-version-file: go.mod
+
+    - name: Configure git and GOPRIVATE for private modules
+      shell: bash
+      env:
+        GIT_TOKEN: ${{ inputs.token }}
+        GIT_USERNAME: ${{ inputs.username }}
+      run: |
+        set -euo pipefail
+        if [ -z "${GIT_TOKEN:-}" ]; then
+          echo "::error::Private-module token is empty. Grant the org secret (HMSAI_GIT_TOKEN) repository access to this repo and ensure it can read github.com/100msai."
+          exit 1
+        fi
+        # Org-scoped rewrite (not all of github.com): only 100msai URLs carry
+        # the credential. Matches 100mslive/compass's working configuration.
+        git config --global \
+          url."https://${GIT_USERNAME}:${GIT_TOKEN}@github.com/100msai".insteadOf \
+          "https://github.com/100msai"
+        echo "GOPRIVATE=github.com/100msai/*,github.com/100mslive/*" >> "$GITHUB_ENV"

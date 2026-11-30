@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event-server/client"
-	"github.com/rbaliyan/event/v3/transport"
-	natstransport "github.com/rbaliyan/event/v3/transport/nats"
+	"github.com/100msai/event-server/client"
+	"github.com/100msai/event/v3/transport"
+	natstransport "github.com/100msai/event/v3/transport/nats"
 	"github.com/nats-io/nats.go"
 )
 

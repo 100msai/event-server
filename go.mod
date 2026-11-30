@@ -1,13 +1,13 @@
-module github.com/rbaliyan/event-server
+module github.com/100msai/event-server
 
 go 1.26.5
 
 require (
+	github.com/100msai/event/v3 v3.20.1
 	github.com/coder/websocket v1.8.15
 	github.com/google/uuid v1.6.0
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0
 	github.com/nats-io/nats.go v1.52.0
-	github.com/rbaliyan/event/v3 v3.17.5
 	github.com/redis/go-redis/v9 v9.21.0
 	go.opentelemetry.io/otel v1.44.0
 	go.opentelemetry.io/otel/metric v1.44.0

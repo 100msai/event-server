@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event-server/client"
-	"github.com/rbaliyan/event-server/gateway"
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
-	"github.com/rbaliyan/event-server/service"
+	"github.com/100msai/event-server/client"
+	"github.com/100msai/event-server/gateway"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
+	"github.com/100msai/event-server/service"
 	"google.golang.org/grpc"
 )
 

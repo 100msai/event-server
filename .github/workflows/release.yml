@@ -17,12 +17,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
+          persist-credentials: false
           fetch-depth: 0
 
-      - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
         with:
-          go-version-file: go.mod
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Run tests
         run: go test -race ./...

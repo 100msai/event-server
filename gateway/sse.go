@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"

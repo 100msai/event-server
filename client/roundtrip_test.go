@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event/v3/transport"
-	"github.com/rbaliyan/event/v3/transport/message"
+	"github.com/100msai/event/v3/transport"
+	"github.com/100msai/event/v3/transport/message"
 )
 
 // newMessage builds a transport.Message for publishing in tests.

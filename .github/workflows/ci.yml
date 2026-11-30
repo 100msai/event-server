@@ -15,11 +15,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version-file: go.mod
+          persist-credentials: false
+
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
+        with:
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Run smoke gate
         # Fast, dependency-free round trip per entry point. Gates the heavier
@@ -33,11 +35,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version-file: go.mod
+          persist-credentials: false
+
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
+        with:
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Download dependencies
         run: go mod download
@@ -81,11 +85,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version-file: go.mod
+          persist-credentials: false
+
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
+        with:
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Start NATS JetStream
         # services: can't pass the `-js` flag, so run NATS as a step.
@@ -109,11 +115,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Set up Go
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version-file: go.mod
+          persist-credentials: false
+
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
+        with:
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
@@ -130,6 +138,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Go (private modules)
+        uses: ./.github/actions/setup-go-private
+        with:
+          token: ${{ secrets.HMSAI_GIT_TOKEN }}
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@99df26d4f13ea111d4ec1a7dddef6063f76b97e9 # v4.37.0

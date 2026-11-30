@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/rbaliyan/event/v3/transport"
+	"github.com/100msai/event/v3/transport"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
