@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
-	"github.com/rbaliyan/event-server/service"
-	"github.com/rbaliyan/event/v3/transport/channel"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
+	"github.com/100msai/event-server/service"
+	"github.com/100msai/event/v3/transport/channel"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"

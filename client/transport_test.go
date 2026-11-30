@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event-server/client"
-	"github.com/rbaliyan/event/v3/transport"
+	"github.com/100msai/event-server/client"
+	"github.com/100msai/event/v3/transport"
 )
 
 // bufSize is the in-process listener buffer size shared by client test helpers.

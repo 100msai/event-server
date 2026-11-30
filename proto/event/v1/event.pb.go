@@ -1089,7 +1089,7 @@ const file_event_v1_event_proto_rawDesc = "" +
 	"\tSubscribe\x12\x1a.event.v1.SubscribeRequest\x1a\x11.event.v1.Message0\x01\x12F\n" +
 	"\x03Ack\x12\x14.event.v1.AckRequest\x1a\x15.event.v1.AckResponse\"\x12\x82\xd3\xe4\x93\x02\f:\x01*\"\a/v1/ack\x12O\n" +
 	"\x06Health\x12\x17.event.v1.HealthRequest\x1a\x18.event.v1.HealthResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
-	"/v1/healthB9Z7github.com/rbaliyan/event-server/proto/event/v1;eventpbb\x06proto3"
+	"/v1/healthB8Z6github.com/100msai/event-server/proto/event/v1;eventpbb\x06proto3"
 
 var (
 	file_event_v1_event_proto_rawDescOnce sync.Once

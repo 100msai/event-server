@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/rbaliyan/event/v3/transport"
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
+	"github.com/100msai/event/v3/transport"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/connectivity"
 	"google.golang.org/grpc/metadata"

@@ -1,13 +1,13 @@
 # Event Server
 
-[![CI](https://github.com/rbaliyan/event-server/actions/workflows/ci.yml/badge.svg)](https://github.com/rbaliyan/event-server/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/rbaliyan/event-server.svg)](https://pkg.go.dev/github.com/rbaliyan/event-server)
-[![Go Report Card](https://goreportcard.com/badge/github.com/rbaliyan/event-server)](https://goreportcard.com/report/github.com/rbaliyan/event-server)
-[![Release](https://img.shields.io/github/v/release/rbaliyan/event-server)](https://github.com/rbaliyan/event-server/releases/latest)
+[![CI](https://github.com/100msai/event-server/actions/workflows/ci.yml/badge.svg)](https://github.com/100msai/event-server/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/100msai/event-server.svg)](https://pkg.go.dev/github.com/100msai/event-server)
+[![Go Report Card](https://goreportcard.com/badge/github.com/100msai/event-server)](https://goreportcard.com/report/github.com/100msai/event-server)
+[![Release](https://img.shields.io/github/v/release/100msai/event-server)](https://github.com/100msai/event-server/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/rbaliyan/event-server/badge)](https://scorecard.dev/viewer/?uri=github.com/rbaliyan/event-server)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/100msai/event-server/badge)](https://scorecard.dev/viewer/?uri=github.com/100msai/event-server)
 
-A **gRPC event server** that bridges the [event/v3](https://github.com/rbaliyan/event) pub-sub library to remote clients over gRPC, REST/JSON, WebSocket, and Server-Sent Events (SSE). Clients connect without needing direct access to the underlying transport (Redis, Kafka, NATS, etc.).
+A **gRPC event server** that bridges the [event/v3](https://github.com/100msai/event) pub-sub library to remote clients over gRPC, REST/JSON, WebSocket, and Server-Sent Events (SSE). Clients connect without needing direct access to the underlying transport (Redis, Kafka, NATS, etc.).
 
 ## Features
 
@@ -39,7 +39,7 @@ A **gRPC event server** that bridges the [event/v3](https://github.com/rbaliyan/
 ## Installation
 
 ```bash
-go get github.com/rbaliyan/event-server
+go get github.com/100msai/event-server
 ```
 
 ## Quick Start
@@ -61,10 +61,10 @@ import (
     "os/signal"
     "syscall"
 
-    "github.com/rbaliyan/event-server/gateway"
-    eventpb "github.com/rbaliyan/event-server/proto/event/v1"
-    "github.com/rbaliyan/event-server/service"
-    "github.com/rbaliyan/event/v3/transport/channel"
+    "github.com/100msai/event-server/gateway"
+    eventpb "github.com/100msai/event-server/proto/event/v1"
+    "github.com/100msai/event-server/service"
+    "github.com/100msai/event/v3/transport/channel"
     "google.golang.org/grpc"
 )
 
@@ -127,8 +127,8 @@ import (
     "log"
     "time"
 
-    "github.com/rbaliyan/event-server/client"
-    "github.com/rbaliyan/event/v3"
+    "github.com/100msai/event-server/client"
+    "github.com/100msai/event/v3"
 )
 
 type Order struct {
@@ -431,16 +431,16 @@ bus, _ := event.NewBus("my-app", event.WithTransport(remote))
 
 ## Ecosystem
 
-Part of the [event/v3](https://github.com/rbaliyan/event) ecosystem:
+Part of the [event/v3](https://github.com/100msai/event) ecosystem:
 
 | Package | Description |
 |---------|-------------|
-| [event](https://github.com/rbaliyan/event) | Core event bus with transports (channel, Redis, NATS, Kafka) |
+| [event](https://github.com/100msai/event) | Core event bus with transports (channel, Redis, NATS, Kafka) |
 | **event-server** | gRPC server + HTTP gateway + remote client (this package) |
-| [event-mongodb](https://github.com/rbaliyan/event-mongodb) | MongoDB Change Stream transport (CDC) |
-| [event-dlq](https://github.com/rbaliyan/event-dlq) | Dead Letter Queue management |
+| [event-mongodb](https://github.com/100msai/event-mongodb) | MongoDB Change Stream transport (CDC) |
+| [event-dlq](https://github.com/100msai/event-dlq) | Dead Letter Queue management |
 | [event-scheduler](https://github.com/rbaliyan/event-scheduler) | Delayed/scheduled message delivery |
-| [event-extras](https://github.com/rbaliyan/event-extras) | Rate limiting and saga orchestration |
+| [event-extras](https://github.com/100msai/event-extras) | Rate limiting and saga orchestration |
 
 ## Development
 

@@ -17,7 +17,7 @@ All commits and PRs must:
 
 ## Project Overview
 
-Event Server (`github.com/rbaliyan/event-server`) is a gRPC-based event pub-sub server that bridges the `event/v3` library to remote clients over gRPC, REST/JSON, WebSocket, and SSE.
+Event Server (`github.com/100msai/event-server`) is a gRPC-based event pub-sub server that bridges the `event/v3` library to remote clients over gRPC, REST/JSON, WebSocket, and SSE.
 
 ## Build Commands
 
@@ -168,7 +168,7 @@ type options struct { /* unexported fields */ }
 
 Generate with `just proto`. Proto source is in `proto/event/v1/event.proto`. Third-party imports (google/api) are vendored in `third_party/googleapis/`.
 
-Package alias convention: `eventpb "github.com/rbaliyan/event-server/proto/event/v1"`
+Package alias convention: `eventpb "github.com/100msai/event-server/proto/event/v1"`
 
 ## Testing
 

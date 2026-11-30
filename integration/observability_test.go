@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event/v3/transport"
+	"github.com/100msai/event/v3/transport"
 	"go.opentelemetry.io/otel"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/metric/metricdata"

@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/rbaliyan/event/v3/transport"
-	"github.com/rbaliyan/event/v3/transport/message"
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
+	"github.com/100msai/event/v3/transport"
+	"github.com/100msai/event/v3/transport/message"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
 )
 
 const ackTimeout = 10 * time.Second

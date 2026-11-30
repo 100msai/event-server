@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package event.v1;
 
-option go_package = "github.com/rbaliyan/event-server/proto/event/v1;eventpb";
+option go_package = "github.com/100msai/event-server/proto/event/v1;eventpb";
 
 import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event/v3/transport"
+	"github.com/100msai/event/v3/transport"
 )
 
 // fakeClock is a controllable time source for deterministic circuit-breaker tests.

@@ -7,9 +7,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/rbaliyan/event-server/client"
-	"github.com/rbaliyan/event/v3"
-	"github.com/rbaliyan/event/v3/transport"
+	"github.com/100msai/event-server/client"
+	"github.com/100msai/event/v3"
+	"github.com/100msai/event/v3/transport"
 	"go.opentelemetry.io/otel/trace"
 )
 

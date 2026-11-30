@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
 	"go.opentelemetry.io/otel"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/metric/metricdata"

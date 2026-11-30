@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	eventpb "github.com/rbaliyan/event-server/proto/event/v1"
+	eventpb "github.com/100msai/event-server/proto/event/v1"
 	"github.com/coder/websocket"
 )
 

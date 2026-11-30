@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event-server/client"
-	"github.com/rbaliyan/event/v3/transport"
+	"github.com/100msai/event-server/client"
+	"github.com/100msai/event/v3/transport"
 )
 
 // TestOptions_AllApplied constructs a transport with every option so the option

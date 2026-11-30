@@ -18,10 +18,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rbaliyan/event-server/client"
-	"github.com/rbaliyan/event/v3/transport"
-	"github.com/rbaliyan/event/v3/transport/message"
-	redistransport "github.com/rbaliyan/event/v3/transport/redis"
+	"github.com/100msai/event-server/client"
+	"github.com/100msai/event/v3/transport"
+	"github.com/100msai/event/v3/transport/message"
+	redistransport "github.com/100msai/event/v3/transport/redis"
 	"github.com/redis/go-redis/v9"
 )
 
