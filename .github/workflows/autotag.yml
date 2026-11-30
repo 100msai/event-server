@@ -1,0 +1,106 @@
+name: Auto Tag
+
+# Automatically create a semver tag when commits are merged to main,
+# based on Conventional Commit prefixes since the previous v1 tag:
+#   feat:            -> minor bump   (v1.0.0 -> v1.1.0)
+#   fix:/chore:/...  -> patch bump   (v1.0.0 -> v1.0.1)
+#   type!: / BREAKING CHANGE footer  -> fail (a v2 needs a new /v2 module
+#                                       path; cut it manually)
+#   no conventional commits          -> no tag
+#
+# Tags are pushed with the default GITHUB_TOKEN, which by design does NOT
+# re-trigger tag-triggered workflows (release.yml). Cut a GitHub Release by
+# pushing a tag manually.
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: read-all
+
+concurrency:
+  group: auto-tag
+  cancel-in-progress: false
+
+jobs:
+  auto-tag:
+    name: Auto Tag on Merge
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Compute and push next tag
+        run: |
+          set -euo pipefail
+
+          git fetch --tags --force origin
+
+          # Latest v1.*.* tag, semver-sorted. The first tag must be seeded
+          # manually so this workflow always has a base to bump from.
+          latest="$(git tag -l 'v1.*.*' | sort -V | tail -n1)"
+          if [ -z "$latest" ]; then
+            echo "::warning::No existing v1.*.* tag found; skipping. Seed the first tag manually (e.g. git tag -a v1.0.0) to enable auto-tagging."
+            exit 0
+          fi
+          echo "Latest tag: $latest"
+
+          version="${latest#v}"
+          major="${version%%.*}"
+          rest="${version#*.}"
+          minor="${rest%%.*}"
+          patch="${rest##*.}"
+
+          range="${latest}..HEAD"
+
+          # Fail on a breaking change: bumping to v2 requires a new /v2
+          # module path, so it is never automatic. Commit subjects and bodies are read from
+          # git (data), never interpolated from GitHub event context.
+          if git log --no-merges --format='%s' "$range" \
+              | grep -Eq '^[a-zA-Z]+(\([^)]+\))?!:'; then
+            echo "::error::Breaking change (type!:) found. Major bump (v2) requires a new /v2 module path - cut it manually."
+            exit 1
+          fi
+          if git log --no-merges --format='%b' "$range" \
+              | grep -Eq '^BREAKING[ -]CHANGE:'; then
+            echo "::error::BREAKING CHANGE footer found. Major bump (v2) requires a new /v2 module path - cut it manually."
+            exit 1
+          fi
+
+          # Classify remaining commits: any feat -> minor, otherwise any
+          # recognized conventional type -> patch.
+          bump="none"
+          while IFS= read -r subject; do
+            [ -z "$subject" ] && continue
+            if printf '%s\n' "$subject" | grep -Eq '^feat(\([^)]+\))?:'; then
+              bump="minor"
+            elif printf '%s\n' "$subject" \
+                | grep -Eq '^(fix|perf|refactor|revert|build|chore|ci|docs|style|test)(\([^)]+\))?:'; then
+              [ "$bump" != "minor" ] && bump="patch"
+            fi
+          done < <(git log --no-merges --format='%s' "$range")
+
+          if [ "$bump" = "none" ]; then
+            echo "No conventional-commit feat/fix/... since $latest; nothing to tag."
+            exit 0
+          fi
+
+          if [ "$bump" = "minor" ]; then
+            minor=$((minor + 1))
+            patch=0
+          else
+            patch=$((patch + 1))
+          fi
+          next="v${major}.${minor}.${patch}"
+          echo "Bump: $bump -> $next"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$next" -m "Release $next"
+          git push origin "$next"
+          echo "Pushed tag $next"
