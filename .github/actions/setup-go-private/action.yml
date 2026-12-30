@@ -29,7 +29,7 @@ runs:
       run: |
         set -euo pipefail
         if [ -z "${GIT_TOKEN:-}" ]; then
-          echo "::error::Private-module token is empty. Grant the org secret (HMSAI_GIT_TOKEN) repository access to this repo and ensure it can read github.com/100msai."
+          echo "::error::Private-module token is empty. Grant the org secret passed as `token` repository access to this repo and ensure it can read github.com/100msai."
           exit 1
         fi
         # Org-scoped rewrite (not all of github.com): only 100msai URLs carry

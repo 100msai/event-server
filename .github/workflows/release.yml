@@ -23,7 +23,8 @@ jobs:
       - name: Set up Go (private modules)
         uses: ./.github/actions/setup-go-private
         with:
-          token: ${{ secrets.HMSAI_GIT_TOKEN }}
+          token: ${{ secrets.DOCKER_GIT_TOKEN }}
+          username: x-access-token
 
       - name: Run tests
         run: go test -race ./...
